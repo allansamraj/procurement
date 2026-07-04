@@ -12,24 +12,25 @@ class APIClient {
   }
 
   async _fetch(path, opts = {}) {
+    const { cache, headers, ...fetchOpts } = opts;
     const url = `${this.base}${path}`;
     const cacheKey = url + JSON.stringify(opts);
 
-    if (opts.cache && this._cache.has(cacheKey)) {
+    if (cache && this._cache.has(cacheKey)) {
       const { data, expires } = this._cache.get(cacheKey);
       if (Date.now() < expires) return data;
     }
 
     try {
       const res = await fetch(url, {
-        headers: { 'Content-Type': 'application/json', ...opts.headers },
-        ...opts,
+        headers: { 'Content-Type': 'application/json', ...headers },
+        ...fetchOpts,
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
 
-      if (opts.cache) {
-        this._cache.set(cacheKey, { data: json, expires: Date.now() + opts.cache });
+      if (cache) {
+        this._cache.set(cacheKey, { data: json, expires: Date.now() + cache });
       }
       return json;
     } catch (err) {
