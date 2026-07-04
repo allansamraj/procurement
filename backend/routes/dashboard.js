@@ -15,7 +15,7 @@ const success = (res, data, meta = {}) =>
 // ── GET /api/dashboard/kpis ───────────────────────────────────────────────────
 router.get('/kpis', async (req, res, next) => {
   try {
-    const [suppliers, pos, spend, sce, memory, decisions] = await Promise.all([
+    const [suppliers, pos, spend, sce, memory, decisions, catalog] = await Promise.all([
       query(`SELECT
                COUNT(*)::INT                                             AS total_suppliers,
                COUNT(DISTINCT source_system)::INT                       AS source_systems
@@ -48,12 +48,14 @@ router.get('/kpis', async (req, res, next) => {
       query(`SELECT COUNT(*)::INT AS total_decisions,
                     COUNT(CASE WHEN status='approved' THEN 1 END)::INT AS approved_decisions
              FROM procurement_decisions`),
+      query(`SELECT ROUND(AVG(supplier_rating)::NUMERIC, 2) AS avg_supplier_rating FROM dim_product_catalog`),
     ]);
 
     const poData  = pos.rows[0];
     const sceData = sce.rows[0];
     const spData  = spend.rows[0];
     const supData = suppliers.rows[0];
+    const catData = catalog.rows[0];
 
     const grossVal = parseFloat(poData.gross_order_value) || 0;
     const netVal   = parseFloat(poData.net_negotiated_value) || 0;
@@ -62,6 +64,7 @@ router.get('/kpis', async (req, res, next) => {
       // Supplier KPIs
       total_suppliers:          supData.total_suppliers,
       active_spend_suppliers:   spData.active_suppliers,
+      avg_supplier_rating:      catData.avg_supplier_rating || 0,
       // Order KPIs
       total_purchase_orders:    poData.total_orders,
       po_delivery_rate_pct:     poData.delivery_rate_pct,

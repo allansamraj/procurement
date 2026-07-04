@@ -477,6 +477,34 @@
         </div>
         <div class="stat-list" id="reliability-tiers-list"></div>
       </div>
+
+      <!-- Product Catalog Table -->
+      <div class="table-card" style="margin-top:24px">
+        <div class="table-toolbar">
+          <div>
+            <div class="chart-title">Product Catalog Reference</div>
+            <div class="chart-subtitle" style="margin-top:2px">Live catalog items and assured sellers from the database</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto; max-height: 400px; overflow-y:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Supplier</th>
+                <th>Supplier Rating</th>
+                <th>List Price</th>
+                <th>Assured Seller</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-catalog-body">
+              <tr><td colspan="7" class="text-center" style="padding:32px;color:var(--text-muted)">Loading product catalog…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════════════

@@ -112,13 +112,13 @@ async function loadOverview() {
 
 function renderOverviewKPIs(k) {
   const cards = [
-    { id: 'kpi-suppliers',   val: k.total_suppliers,         label: 'Total Suppliers',    icon: '🏢', accent: '',          suffix: '', note: `${k.active_spend_suppliers} active`, trend: 'neutral' },
-    { id: 'kpi-orders',      val: k.total_purchase_orders,   label: 'Purchase Orders',    icon: '📋', accent: '',          suffix: '', note: `${k.po_delivery_rate_pct}% delivered`, trend: 'up' },
     { id: 'kpi-spend',       val: k.total_spend,             label: 'Total Spend',        icon: '💰', accent: 'accent-green', prefix: '$', suffix: '', note: `${fmt.number(k.total_transactions)} transactions`, trend: 'up' },
+    { id: 'kpi-orders',      val: k.total_purchase_orders,   label: 'Total Purchase Orders', icon: '📋', accent: '',          suffix: '', note: `${k.po_delivery_rate_pct}% delivered`, trend: 'up' },
+    { id: 'kpi-suppliers',   val: k.active_spend_suppliers,   label: 'Active Suppliers',   icon: '🏢', accent: '',          suffix: '', note: `Out of ${k.total_suppliers} total`, trend: 'neutral' },
+    { id: 'kpi-rating',      val: k.avg_supplier_rating,     label: 'Average Supplier Rating', icon: '⭐', accent: 'accent-warm', suffix: ' / 5', note: 'catalog reference avg', trend: 'neutral', dec: 2 },
     { id: 'kpi-savings',     val: k.total_savings,           label: 'Negotiated Savings', icon: '📉', accent: 'accent-green', prefix: '$', suffix: '', note: 'vs. list price', trend: 'up' },
-    { id: 'kpi-reliability', val: k.platform_reliability,    label: 'Avg Reliability',    icon: '⭐', accent: 'accent-warm', suffix: '', note: 'across all suppliers', trend: 'neutral', dec: 3 },
+    { id: 'kpi-reliability', val: k.platform_reliability,    label: 'Avg Reliability',    icon: '🛡️', accent: 'accent-warm', suffix: '', note: 'across supply chain', trend: 'neutral', dec: 3 },
     { id: 'kpi-leadtime',    val: k.avg_lead_time_days,      label: 'Avg Lead Time',      icon: '⏱️', accent: '',          suffix: ' days', note: 'supply chain average', trend: 'neutral', dec: 1 },
-    { id: 'kpi-defects',     val: k.avg_defect_rate,         label: 'Defect Rate',        icon: '⚠️', accent: 'accent-red', suffix: '%', note: 'avg across events', trend: 'down', dec: 3 },
     { id: 'kpi-ai',          val: k.ai_total_decisions,      label: 'AI Decisions',       icon: '🤖', accent: 'accent-purple', suffix: '', note: `${k.ai_approved_decisions} approved`, trend: 'up' },
   ];
 
@@ -422,13 +422,37 @@ function renderSpendProducts(products) {
 // ══════════════════════════════════════════════════════════════════════════════
 async function loadInventory() {
   try {
-    const res = await api.getInventoryOverview();
-    const d = res.data;
+    const [invRes, prodRes] = await Promise.all([
+      api.getInventoryOverview(),
+      api.getProducts({ limit: 50 })
+    ]);
+    const d = invRes.data;
     renderInventoryKPIs(d.totals);
     renderCostLabelDoughnut(d.cost_label_breakdown);
     renderLeadTimeBar(d.lead_time_distribution);
     renderReliabilityTiers(d.reliability_tiers);
+    renderInventoryCatalog(prodRes.data);
   } catch (e) { console.error('Inventory load error:', e); }
+}
+
+function renderInventoryCatalog(products) {
+  const tbody = document.getElementById('inventory-catalog-body');
+  if (!tbody) return;
+  if (!products?.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding:32px;color:var(--text-muted)">No products found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td class="mono">${p.product_id}</td>
+      <td style="color:var(--text-primary);font-weight:500">${fmt.shorten(p.product_name, 35)}</td>
+      <td><span class="badge badge-blue" style="font-size:0.68rem">${p.product_category_l1 || '—'}</span></td>
+      <td>${fmt.shorten(p.supplier_name, 20)}</td>
+      <td>${scoreBar(p.supplier_rating, 5)}</td>
+      <td style="color:var(--brand-accent);font-weight:600">${fmt.currency(p.unit_price, '₹')}</td>
+      <td>${p.is_assured_seller ? '<span class="badge badge-green">✓ Assured</span>' : '<span class="badge badge-gray">—</span>'}</td>
+    </tr>
+  `).join('');
 }
 
 function renderInventoryKPIs(t) {
