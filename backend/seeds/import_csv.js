@@ -53,14 +53,19 @@ async function detectEngine() {
   if (process.env.DB_ENGINE === 'sqlite') return 'sqlite';
   try {
     const { Pool } = require('pg');
-    const pool = new Pool({
-      host: process.env.DB_HOST || 'localhost',
-      port: parseInt(process.env.DB_PORT) || 5432,
-      database: process.env.DB_NAME || 'procuremind',
-      user: process.env.DB_USER || 'procuremind_user',
-      password: process.env.DB_PASSWORD || 'procuremind_pass',
-      connectionTimeoutMillis: 2000,
-    });
+    const config = {};
+    if (process.env.DATABASE_URL) {
+      config.connectionString = process.env.DATABASE_URL;
+      if (process.env.DB_SSL !== 'false') config.ssl = { rejectUnauthorized: false };
+    } else {
+      config.host = process.env.DB_HOST || 'localhost';
+      config.port = parseInt(process.env.DB_PORT) || 5432;
+      config.database = process.env.DB_NAME || 'procuremind';
+      config.user = process.env.DB_USER || 'procuremind_user';
+      config.password = process.env.DB_PASSWORD || 'procuremind_pass';
+    }
+    config.connectionTimeoutMillis = 5000;
+    const pool = new Pool(config);
     await pool.query('SELECT 1');
     await pool.end();
     return 'postgres';
@@ -265,12 +270,20 @@ async function main() {
 
   if (engine === 'postgres') {
     const { Pool } = require('pg');
-    const pool = new Pool({
-      host: process.env.DB_HOST || 'localhost', port: parseInt(process.env.DB_PORT) || 5432,
-      database: process.env.DB_NAME || 'procuremind',
-      user: process.env.DB_USER || 'procuremind_user',
-      password: process.env.DB_PASSWORD || 'procuremind_pass',
-    });
+    const config = {};
+    if (process.env.DATABASE_URL) {
+      config.connectionString = process.env.DATABASE_URL;
+      if (process.env.DB_SSL !== 'false') {
+        config.ssl = { rejectUnauthorized: false };
+      }
+    } else {
+      config.host = process.env.DB_HOST || 'localhost';
+      config.port = parseInt(process.env.DB_PORT) || 5432;
+      config.database = process.env.DB_NAME || 'procuremind';
+      config.user = process.env.DB_USER || 'procuremind_user';
+      config.password = process.env.DB_PASSWORD || 'procuremind_pass';
+    }
+    const pool = new Pool(config);
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
