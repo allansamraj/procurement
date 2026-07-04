@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProcureMind AI — Enterprise Procurement Platform</title>
+  <meta name="description" content="ProcureMind AI is an enterprise AI procurement platform with supplier performance analytics, spend analysis, inventory overview, and AI-assisted decision-making.">
+  <meta name="theme-color" content="#0f1117">
+
+  <!-- Fonts + Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">🧠</div>
+        <div>
+          <div class="logo-text">ProcureMind AI</div>
+          <div class="logo-sub">Enterprise Platform</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Dashboards</div>
+
+      <a class="nav-item active" data-page="overview" id="nav-overview">
+        <span class="nav-icon">📊</span>
+        <span>Overview</span>
+      </a>
+      <a class="nav-item" data-page="suppliers" id="nav-suppliers">
+        <span class="nav-icon">🏢</span>
+        <span>Supplier Performance</span>
+      </a>
+      <a class="nav-item" data-page="orders" id="nav-orders">
+        <span class="nav-icon">📋</span>
+        <span>Purchase Orders</span>
+      </a>
+      <a class="nav-item" data-page="spend" id="nav-spend">
+        <span class="nav-icon">💰</span>
+        <span>Spend Analytics</span>
+      </a>
+      <a class="nav-item" data-page="inventory" id="nav-inventory">
+        <span class="nav-icon">📦</span>
+        <span>Inventory Overview</span>
+      </a>
+      <a class="nav-item" data-page="kpis" id="nav-kpis">
+        <span class="nav-icon">🎯</span>
+        <span>Procurement KPIs</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:12px">API Integration</div>
+
+      <a class="nav-item" href="/api" target="_blank">
+        <span class="nav-icon">📡</span>
+        <span>REST API Docs</span>
+        <span class="nav-badge">↗</span>
+      </a>
+      <a class="nav-item" href="/api/health" target="_blank">
+        <span class="nav-icon">💊</span>
+        <span>Health Check</span>
+        <span class="nav-badge">↗</span>
+      </a>
+      <a class="nav-item" href="/api/dashboard/kpis" target="_blank">
+        <span class="nav-icon">🔌</span>
+        <span>IdeaBoxAI Hooks</span>
+        <span class="nav-badge">↗</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="api-status">
+        <div class="status-dot" id="status-dot"></div>
+        <div>
+          <div style="font-weight:600;color:var(--text-primary);font-size:0.78rem" id="status-text">Connecting…</div>
+          <div style="font-size:0.68rem">PostgreSQL Backend</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ─────────────────────────────────────────── -->
+  <div class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div>
+          <div class="page-title" id="page-title">Overview</div>
+          <div class="page-subtitle" id="page-subtitle">Procurement Command Center</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="time-display" id="time-display">--:--:--</div>
+        <button class="btn-refresh" id="btn-refresh">
+          <span class="refresh-icon">↻</span>
+          Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: Overview
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page active" id="page-overview">
+
+      <div class="kpi-grid" id="overview-kpi-grid">
+        <!-- Populated by JS -->
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+      </div>
+
+      <!-- Monthly Trend -->
+      <div class="chart-grid cols-21">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Monthly Spend & Order Trend</div>
+              <div class="chart-subtitle">Negotiated spend vs order volume over time</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:hsl(220,90%,56%)"></div>Spend</div>
+              <div class="legend-item"><div class="legend-dot" style="background:hsl(175,84%,45%)"></div>Orders</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:220px">
+            <canvas id="chart-monthly-trend"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Order Status</div>
+              <div class="chart-subtitle">Distribution by fulfillment state</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:20px;height:200px">
+            <div style="flex:0 0 140px;height:140px;position:relative">
+              <canvas id="chart-order-status"></canvas>
+            </div>
+            <div class="donut-legend" id="order-status-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spend + Top Suppliers -->
+      <div class="chart-grid cols-12">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Spend by Category</div>
+              <div class="chart-subtitle">Distribution across procurement categories</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:20px;height:220px">
+            <div style="flex:0 0 180px;height:180px;position:relative">
+              <canvas id="chart-spend-donut"></canvas>
+            </div>
+            <div class="donut-legend" id="spend-donut-legend" style="flex:1"></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Top Supplier Performance</div>
+              <div class="chart-subtitle">Composite performance score (0–100)</div>
+            </div>
+          </div>
+          <div class="stat-list" id="overview-top-suppliers">
+            <div class="skeleton"></div>
+            <div class="skeleton" style="margin-top:8px"></div>
+            <div class="skeleton" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: Supplier Performance
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page" id="page-suppliers">
+
+      <div class="chart-grid cols-2" style="margin-bottom:24px">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Performance Score — Top 8</div>
+              <div class="chart-subtitle">Composite score across reliability, defects & satisfaction</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:240px">
+            <canvas id="chart-supplier-perf-bar"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Multi-Dimensional Radar — Top 5</div>
+              <div class="chart-subtitle">Reliability, defect rate, lead time, satisfaction, orders</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:240px">
+            <canvas id="chart-supplier-radar"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div>
+            <div class="chart-title">Supplier Performance Table</div>
+            <div class="chart-subtitle" style="margin-top:2px">All suppliers ranked by composite score</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Supplier ID</th>
+                <th>Name</th>
+                <th>Reliability</th>
+                <th>Defect Rate</th>
+                <th>Lead Time</th>
+                <th>Satisfaction</th>
+                <th>Orders</th>
+                <th>Total Spend</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="supplier-table-body">
+              <tr><td colspan="9" class="text-center" style="padding:32px;color:var(--text-muted)">Loading suppliers…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: Purchase Orders
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page" id="page-orders">
+
+      <div class="chart-grid cols-2" style="margin-bottom:24px">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Orders by Category</div>
+              <div class="chart-subtitle">Volume per procurement category</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:200px">
+            <canvas id="chart-order-category"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Monthly Order Volume</div>
+              <div class="chart-subtitle">Order count trend over time</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:200px">
+            <canvas id="chart-order-monthly"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div>
+            <div class="chart-title">Purchase Orders</div>
+            <div class="chart-subtitle" style="margin-top:2px">All orders with status, pricing & compliance</div>
+          </div>
+          <div class="table-actions">
+            <span style="font-size:0.78rem;color:var(--text-muted)" id="orders-pagination-info">Loading…</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PO ID</th>
+                <th>Supplier</th>
+                <th>Order Date</th>
+                <th>Delivery Date</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Negotiated</th>
+                <th>Compliant</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="10" style="padding:32px;color:var(--text-muted);text-align:center">Loading orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: Spend Analytics
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page" id="page-spend">
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="kpi-card accent-green">
+          <div class="kpi-header"><div class="kpi-icon">💰</div></div>
+          <div class="kpi-value" id="spend-kpi-total">—</div>
+          <div class="kpi-label">Total Spend</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><div class="kpi-icon">📊</div></div>
+          <div class="kpi-value" id="spend-kpi-avg">—</div>
+          <div class="kpi-label">Avg Transaction</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-header"><div class="kpi-icon">🔄</div></div>
+          <div class="kpi-value" id="spend-kpi-txn">—</div>
+          <div class="kpi-label">Transactions</div>
+        </div>
+        <div class="kpi-card accent-warm">
+          <div class="kpi-header"><div class="kpi-icon">👤</div></div>
+          <div class="kpi-value" id="spend-kpi-buyers">—</div>
+          <div class="kpi-label">Unique Buyers</div>
+        </div>
+      </div>
+
+      <div class="chart-grid cols-2" style="margin-bottom:24px">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Spend by Category</div>
+              <div class="chart-subtitle">Top 8 spend categories by total cost</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:220px">
+            <canvas id="chart-spend-category"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Monthly Spend Trend</div>
+              <div class="chart-subtitle">Transaction spend over time</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:220px">
+            <canvas id="chart-spend-monthly"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-grid cols-12">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Spend by Supplier</div>
+              <div class="chart-subtitle">Top 8 suppliers by total spend</div>
+            </div>
+          </div>
+          <div class="stat-list" id="spend-supplier-list" style="max-height:300px;overflow-y:auto"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Top Products by Spend</div>
+              <div class="chart-subtitle">Highest expenditure products</div>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Product</th><th>Category</th><th>Purchases</th><th>Total Spend</th></tr>
+              </thead>
+              <tbody id="spend-products-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: Inventory Overview
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page" id="page-inventory">
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+        <div class="kpi-card">
+          <div class="kpi-header"><div class="kpi-icon">🏭</div></div>
+          <div class="kpi-value" id="inv-kpi-raw">—</div>
+          <div class="kpi-label">Total Raw Material Units</div>
+        </div>
+        <div class="kpi-card accent-green">
+          <div class="kpi-header"><div class="kpi-icon">⚙️</div></div>
+          <div class="kpi-value" id="inv-kpi-capacity">—</div>
+          <div class="kpi-label">Avg Production Capacity</div>
+        </div>
+        <div class="kpi-card accent-warm">
+          <div class="kpi-header"><div class="kpi-icon">🔧</div></div>
+          <div class="kpi-value" id="inv-kpi-util">—</div>
+          <div class="kpi-label">Avg Machine Utilization</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><div class="kpi-icon">⏱️</div></div>
+          <div class="kpi-value" id="inv-kpi-lead">—</div>
+          <div class="kpi-label">Avg Lead Time</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-header"><div class="kpi-icon">📈</div></div>
+          <div class="kpi-value" id="inv-kpi-demand">—</div>
+          <div class="kpi-label">Avg Forecasted Demand</div>
+        </div>
+        <div class="kpi-card accent-red">
+          <div class="kpi-header"><div class="kpi-icon">🚨</div></div>
+          <div class="kpi-value" id="inv-kpi-delayed">—</div>
+          <div class="kpi-label">Delayed Deliveries</div>
+        </div>
+      </div>
+
+      <div class="chart-grid cols-2" style="margin-bottom:24px">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Cost Optimization Labels</div>
+              <div class="chart-subtitle">Events by optimization category</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:24px;height:200px">
+            <div style="flex:0 0 160px;height:160px;position:relative">
+              <canvas id="chart-cost-label"></canvas>
+            </div>
+            <div class="donut-legend" id="cost-label-legend"></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Lead Time Distribution</div>
+              <div class="chart-subtitle">Events grouped by lead time bucket</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:200px">
+            <canvas id="chart-lead-time"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-title">Supplier Reliability Tiers</div>
+            <div class="chart-subtitle">Distribution of events by supplier reliability score range</div>
+          </div>
+        </div>
+        <div class="stat-list" id="reliability-tiers-list"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: Procurement KPIs
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page" id="page-kpis">
+
+      <div class="kpi-grid" id="full-kpi-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="chart-grid cols-2" style="margin-bottom:24px">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">🤖 AI Decision Log</div>
+              <div class="chart-subtitle">Procurement decisions tracked by IdeaBoxAI</div>
+            </div>
+          </div>
+          <div id="decision-stats-body" style="padding:8px 0">
+            <div class="skeleton" style="margin-bottom:8px"></div>
+            <div class="skeleton" style="margin-bottom:8px"></div>
+            <div class="skeleton"></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">📦 Product Catalog Summary</div>
+              <div class="chart-subtitle">Retail reference catalog statistics</div>
+            </div>
+          </div>
+          <div id="product-stats-body" style="padding:8px 0">
+            <div class="skeleton" style="margin-bottom:8px"></div>
+            <div class="skeleton" style="margin-bottom:8px"></div>
+            <div class="skeleton"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Reference Card -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-title">🔌 IdeaBoxAI Integration Endpoints</div>
+            <div class="chart-subtitle">Use these endpoints in your AI Procurement Executive</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:4px">
+          ${[
+            ['POST', '/api/memory', 'Save Enterprise Memory', 'Store AI conversation context per session'],
+            ['GET',  '/api/memory?session_id=X', 'Get Enterprise Memory', 'Retrieve full context for a session'],
+            ['POST', '/api/decisions', 'Save Procurement Decision', 'Log AI decision with confidence score'],
+            ['GET',  '/api/decisions', 'Get Procurement History', 'Fetch decision history with filters'],
+            ['GET',  '/api/dashboard/kpis', 'Get Live KPIs', 'Real-time procurement metrics'],
+            ['GET',  '/api/suppliers/analytics/vendor-performance', 'Vendor Performance', 'Ranked supplier KPI scores'],
+            ['GET',  '/api/spend-transactions/analytics/spend-analysis', 'Spend Analysis', 'Full spend analytics'],
+            ['GET',  '/api/purchase-orders', 'Purchase Orders', 'Filterable PO list'],
+          ].map(([m, p, t, d]) => `
+            <div style="background:var(--bg-elevated);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:12px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <span style="font-size:0.65rem;font-weight:700;padding:2px 6px;border-radius:4px;background:${m==='GET'?'rgba(45,212,191,0.15)':'rgba(99,102,241,0.15)'};color:${m==='GET'?'hsl(175,84%,45%)':'hsl(220,90%,70%)'}">${m}</span>
+                <code style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-secondary)">${p}</code>
+              </div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text-primary)">${t}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">${d}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-content -->
+</div><!-- /app -->
+
+<!-- Scripts -->
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

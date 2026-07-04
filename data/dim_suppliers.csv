@@ -1,0 +1,294 @@
+Supplier_ID,Supplier_Name,Source_System
+SUP000001,Alpha_Inc,Procurement_KPI
+SUP000002,Beta_Supplies,Procurement_KPI
+SUP000003,Delta_Logistics,Procurement_KPI
+SUP000004,Epsilon_Group,Procurement_KPI
+SUP000005,Gamma_Co,Procurement_KPI
+SUP000006,CloudSoft Corp.,Spend_Analysis
+SUP000007,FurniWorks Ltd.,Spend_Analysis
+SUP000008,OfficeSupplies Co.,Spend_Analysis
+SUP000009,QuickDeliver Ltd.,Spend_Analysis
+SUP000010,TechMart Inc.,Spend_Analysis
+SUP000011,S001,Dy_Industrial
+SUP000012,S002,Dy_Industrial
+SUP000013,S003,Dy_Industrial
+SUP000014,S004,Dy_Industrial
+SUP000015,S005,Dy_Industrial
+SUP000016,S006,Dy_Industrial
+SUP000017,S007,Dy_Industrial
+SUP000018,S008,Dy_Industrial
+SUP000019,S009,Dy_Industrial
+SUP000020,S010,Dy_Industrial
+SUP000021,S011,Dy_Industrial
+SUP000022,S012,Dy_Industrial
+SUP000023,S013,Dy_Industrial
+SUP000024,S014,Dy_Industrial
+SUP000025,S015,Dy_Industrial
+SUP000026,S016,Dy_Industrial
+SUP000027,S017,Dy_Industrial
+SUP000028,S018,Dy_Industrial
+SUP000029,S019,Dy_Industrial
+SUP000030,S020,Dy_Industrial
+SUP000031,S021,Dy_Industrial
+SUP000032,S022,Dy_Industrial
+SUP000033,S023,Dy_Industrial
+SUP000034,S024,Dy_Industrial
+SUP000035,S025,Dy_Industrial
+SUP000036,S026,Dy_Industrial
+SUP000037,S027,Dy_Industrial
+SUP000038,S028,Dy_Industrial
+SUP000039,S029,Dy_Industrial
+SUP000040,S030,Dy_Industrial
+SUP000041,S031,Dy_Industrial
+SUP000042,S032,Dy_Industrial
+SUP000043,S033,Dy_Industrial
+SUP000044,S034,Dy_Industrial
+SUP000045,S035,Dy_Industrial
+SUP000046,S036,Dy_Industrial
+SUP000047,S037,Dy_Industrial
+SUP000048,S038,Dy_Industrial
+SUP000049,S039,Dy_Industrial
+SUP000050,S040,Dy_Industrial
+SUP000051,S041,Dy_Industrial
+SUP000052,S042,Dy_Industrial
+SUP000053,S043,Dy_Industrial
+SUP000054,S044,Dy_Industrial
+SUP000055,S045,Dy_Industrial
+SUP000056,S046,Dy_Industrial
+SUP000057,S047,Dy_Industrial
+SUP000058,S048,Dy_Industrial
+SUP000059,S049,Dy_Industrial
+SUP000060,S050,Dy_Industrial
+SUP000061,31DaysStore,Electronics_Retail
+SUP000062,7printzone,Electronics_Retail
+SUP000063,A2zcase,Electronics_Retail
+SUP000064,AARALHUB,Electronics_Retail
+SUP000065,ACCESSORIESMASTERS,Electronics_Retail
+SUP000066,ADI CREATIONS,Electronics_Retail
+SUP000067,ADZIRE,Electronics_Retail
+SUP000068,AKANISH,Electronics_Retail
+SUP000069,AMSELL,Electronics_Retail
+SUP000070,AMTHAAMTHA,Electronics_Retail
+SUP000071,AONESACCESSORIES,Electronics_Retail
+SUP000072,AaradhyaRetail,Electronics_Retail
+SUP000073,AbhayTraders93,Electronics_Retail
+SUP000074,Angel Infotech,Electronics_Retail
+SUP000075,AnishkaPrints,Electronics_Retail
+SUP000076,AscentEnterprise,Electronics_Retail
+SUP000077,AuthorizedSmartRetail,Electronics_Retail
+SUP000078,BALAJI ACCESSORIES ,Electronics_Retail
+SUP000079,BINEX,Electronics_Retail
+SUP000080,BLINGACCESSORIES,Electronics_Retail
+SUP000081,BLUVVER,Electronics_Retail
+SUP000082,BNASSOCIATES,Electronics_Retail
+SUP000083,BRincorporation,Electronics_Retail
+SUP000084,BS INCORPORATION,Electronics_Retail
+SUP000085,BalajiEnt01,Electronics_Retail
+SUP000086,BansiPoint,Electronics_Retail
+SUP000087,Bizinfosoft Ecommerce,Electronics_Retail
+SUP000088,BourneCollections,Electronics_Retail
+SUP000089,BrainITworksConsulting,Electronics_Retail
+SUP000090,Buytrend,Electronics_Retail
+SUP000091,CASiPiE,Electronics_Retail
+SUP000092,CONNECTPOINT ,Electronics_Retail
+SUP000093,COOLSELLER,Electronics_Retail
+SUP000094,CROCKROZ,Electronics_Retail
+SUP000095,CUBIX OFFICIAL STORE,Electronics_Retail
+SUP000096,Canvas Enterprises,Electronics_Retail
+SUP000097,CaseCreation,Electronics_Retail
+SUP000098,CellMobile,Electronics_Retail
+SUP000099,ClassyPrint,Electronics_Retail
+SUP000100,Classyobjects,Electronics_Retail
+SUP000101,Connect Us Retails,Electronics_Retail
+SUP000102,CoverHUB,Electronics_Retail
+SUP000103,CoverrLand,Electronics_Retail
+SUP000104,DIMORRA,Electronics_Retail
+SUP000105,DKFashionWorld,Electronics_Retail
+SUP000106,DSprotection,Electronics_Retail
+SUP000107,DailyGifts,Electronics_Retail
+SUP000108,DealsGrab,Electronics_Retail
+SUP000109,DesignerCases,Electronics_Retail
+SUP000110,DesignerKittu,Electronics_Retail
+SUP000111,DigitallStore,Electronics_Retail
+SUP000112,Dronk,Electronics_Retail
+SUP000113,EliteCrafter,Electronics_Retail
+SUP000114,FIKORAENTERPRISES,Electronics_Retail
+SUP000115,FashionFett,Electronics_Retail
+SUP000116,FeelWhiz,Electronics_Retail
+SUP000117,FlashRetailPvtLtd,Electronics_Retail
+SUP000118,Futurecom,Electronics_Retail
+SUP000119,G R D All back cover,Electronics_Retail
+SUP000120,GKRET,Electronics_Retail
+SUP000121,GRAB11,Electronics_Retail
+SUP000122,GSSELL,Electronics_Retail
+SUP000123,Gizmeup,Electronics_Retail
+SUP000124,Guggu Enterprises,Electronics_Retail
+SUP000125,HARITECH108,Electronics_Retail
+SUP000126,HITFIT,Electronics_Retail
+SUP000127,HRSALE,Electronics_Retail
+SUP000128,HarshEnterprisesss,Electronics_Retail
+SUP000129,IMPEX SOLUTION,Electronics_Retail
+SUP000130,INDIA BUYS,Electronics_Retail
+SUP000131,Ingite,Electronics_Retail
+SUP000132,JPSSALS,Electronics_Retail
+SUP000133,JSSIS,Electronics_Retail
+SUP000134,JUMBOQUALITY,Electronics_Retail
+SUP000135,JaiShreeRetail,Electronics_Retail
+SUP000136,Jaishreeramji,Electronics_Retail
+SUP000137,JeeevaCreation,Electronics_Retail
+SUP000138,KANIKA ENTERPRISES,Electronics_Retail
+SUP000139,KARANMUSIC,Electronics_Retail
+SUP000140,KLC COVER,Electronics_Retail
+SUP000141,KNC ENTERPRISES,Electronics_Retail
+SUP000142,KSSEll,Electronics_Retail
+SUP000143,Kavita_Enterprises,Electronics_Retail
+SUP000144,KlmPrintZone,Electronics_Retail
+SUP000145,Krishmobileaccessories,Electronics_Retail
+SUP000146,KuchilaQueen,Electronics_Retail
+SUP000147,LAXMI-TRADER,Electronics_Retail
+SUP000148,LAXMIFASHIONCASE,Electronics_Retail
+SUP000149,LAXMISAIL,Electronics_Retail
+SUP000150,LIVELONGSTORE,Electronics_Retail
+SUP000151,LLShopping,Electronics_Retail
+SUP000152,LaxmiParvatiIndustries,Electronics_Retail
+SUP000153,Loffar,Electronics_Retail
+SUP000154,Loffer E,Electronics_Retail
+SUP000155,Lucifier,Electronics_Retail
+SUP000156,LyzooPrint,Electronics_Retail
+SUP000157,MAHAKALSHIV,Electronics_Retail
+SUP000158,MAHAVIRINFOTECH11,Electronics_Retail
+SUP000159,MANSASONS,Electronics_Retail
+SUP000160,MKSELL,Electronics_Retail
+SUP000161,MKYadav01,Electronics_Retail
+SUP000162,MOBILETEMPLE,Electronics_Retail
+SUP000163,MP ARIES,Electronics_Retail
+SUP000164,MSC19,Electronics_Retail
+SUP000165,MYSTERIOS,Electronics_Retail
+SUP000166,MaaLaxmiTechCom,Electronics_Retail
+SUP000167,Madhusudhanenterprises,Electronics_Retail
+SUP000168,MaximumDeals,Electronics_Retail
+SUP000169,Mclaxa,Electronics_Retail
+SUP000170,MillonextEmporia,Electronics_Retail
+SUP000171,Moodvita,Electronics_Retail
+SUP000172,MrMobileHubb,Electronics_Retail
+SUP000173,Mtooll,Electronics_Retail
+SUP000174,MyBestowStore,Electronics_Retail
+SUP000175,MySwag1,Electronics_Retail
+SUP000176,NDCR,Electronics_Retail
+SUP000177,NEERJASALES,Electronics_Retail
+SUP000178,NEWSANDEEPSTATIONERS,Electronics_Retail
+SUP000179,NEXTERDAY,Electronics_Retail
+SUP000180,NareshSales07,Electronics_Retail
+SUP000181,NareshSalesNR99,Electronics_Retail
+SUP000182,NetworkxxxDelhiGear,Electronics_Retail
+SUP000183,OMNMOeStore,Electronics_Retail
+SUP000184,ONLINESMART,Electronics_Retail
+SUP000185,OggyBaba,Electronics_Retail
+SUP000186,OnlineSuper,Electronics_Retail
+SUP000187,OyeStuff,Electronics_Retail
+SUP000188,PDPOINT,Electronics_Retail
+SUP000189,PRINCECREATIO,Electronics_Retail
+SUP000190,PRINTEDGE2,Electronics_Retail
+SUP000191,PerfectBuyDiscount,Electronics_Retail
+SUP000192,Physico01,Electronics_Retail
+SUP000193,Prabhat Technologies  ,Electronics_Retail
+SUP000194,Pricon,Electronics_Retail
+SUP000195,PrintZap,Electronics_Retail
+SUP000196,Printabulous,Electronics_Retail
+SUP000197,Printladder,Electronics_Retail
+SUP000198,Qrioh,Electronics_Retail
+SUP000199,RADANYA,Electronics_Retail
+SUP000200,RAJKUMARTRADING,Electronics_Retail
+SUP000201,RDSELL,Electronics_Retail
+SUP000202,REALKINGSHIVA,Electronics_Retail
+SUP000203,REALTECH108,Electronics_Retail
+SUP000204,REDFLYINDIA,Electronics_Retail
+SUP000205,RKSELL,Electronics_Retail
+SUP000206,ROYALSELL,Electronics_Retail
+SUP000207,RadheShree,Electronics_Retail
+SUP000208,RapTag,Electronics_Retail
+SUP000209,Rayirth,Electronics_Retail
+SUP000210,Retailshop789,Electronics_Retail
+SUP000211,RingersTelImpex,Electronics_Retail
+SUP000212,Royal Nassion,Electronics_Retail
+SUP000213,SA COMMUNICATION,Electronics_Retail
+SUP000214,SAKASALES,Electronics_Retail
+SUP000215,SAKaccessories,Electronics_Retail
+SUP000216,SANJUGANESH,Electronics_Retail
+SUP000217,SANTOSHSHARMA,Electronics_Retail
+SUP000218,SHOEHOME,Electronics_Retail
+SUP000219,SHOPPERLINK,Electronics_Retail
+SUP000220,SHREEBALAJI.,Electronics_Retail
+SUP000221,SHREEMARUTIJI,Electronics_Retail
+SUP000222,SHREERAMji,Electronics_Retail
+SUP000223,SHREESAISHOP,Electronics_Retail
+SUP000224,SHREKK,Electronics_Retail
+SUP000225,SHYAMFRANCHISE,Electronics_Retail
+SUP000226,SMS online,Electronics_Retail
+SUP000227,SNmart0406,Electronics_Retail
+SUP000228,SPARSHTELIMPEX,Electronics_Retail
+SUP000229,SPBREnterprises,Electronics_Retail
+SUP000230,SR.ENTERPRISES,Electronics_Retail
+SUP000231,SRIJONI,Electronics_Retail
+SUP000232,SSell,Electronics_Retail
+SUP000233,Sale0n,Electronics_Retail
+SUP000234,SalesExpress,Electronics_Retail
+SUP000235,Satyam Sell,Electronics_Retail
+SUP000236,SequencerInternational,Electronics_Retail
+SUP000237,ShivMahadev,Electronics_Retail
+SUP000238,ShoppersPrideHyderabad,Electronics_Retail
+SUP000239,ShriPalwaleBalaji,Electronics_Retail
+SUP000240,ShubTraders,Electronics_Retail
+SUP000241,Shyam Enterprises01,Electronics_Retail
+SUP000242,Smart Sells,Electronics_Retail
+SUP000243,Smart2buy,Electronics_Retail
+SUP000244,SmartRetailAuthorized,Electronics_Retail
+SUP000245,Smutty,Electronics_Retail
+SUP000246,Snooky,Electronics_Retail
+SUP000247,SpotZone,Electronics_Retail
+SUP000248,StyloShope,Electronics_Retail
+SUP000249,SunSell,Electronics_Retail
+SUP000250,SuperCase,Electronics_Retail
+SUP000251,TELLMENOW,Electronics_Retail
+SUP000252,TIYAS SMART CASE,Electronics_Retail
+SUP000253,TRUSTA,Electronics_Retail
+SUP000254,TechMech,Electronics_Retail
+SUP000255,ThePremiumStore,Electronics_Retail
+SUP000256,Toklot,Electronics_Retail
+SUP000257,Trending Sales,Electronics_Retail
+SUP000258,Trendzcase,Electronics_Retail
+SUP000259,UMPRINT,Electronics_Retail
+SUP000260,UNITED MANUFACTURING,Electronics_Retail
+SUP000261,V C Enterprises,Electronics_Retail
+SUP000262,VALUE MART,Electronics_Retail
+SUP000263,VANSART,Electronics_Retail
+SUP000264,VASCASE1,Electronics_Retail
+SUP000265,VMARTZONE,Electronics_Retail
+SUP000266,Vardhman,Electronics_Retail
+SUP000267,WALL KAR,Electronics_Retail
+SUP000268,WONDERRPRODUCTS,Electronics_Retail
+SUP000269,WeCre8,Electronics_Retail
+SUP000270,WorldMaster,Electronics_Retail
+SUP000271,YadavSell,Electronics_Retail
+SUP000272,Yoprint,Electronics_Retail
+SUP000273,YouAndMeHub,Electronics_Retail
+SUP000274,ZAPPY1,Electronics_Retail
+SUP000275,Zaplab,Electronics_Retail
+SUP000276,arsells,Electronics_Retail
+SUP000277,dead,Electronics_Retail
+SUP000278,ejzatex,Electronics_Retail
+SUP000279,elefIndia,Electronics_Retail
+SUP000280,faybey99,Electronics_Retail
+SUP000281,hellocase,Electronics_Retail
+SUP000282,iGizmo,Electronics_Retail
+SUP000283,infinityzoneassociates,Electronics_Retail
+SUP000284,iprinto,Electronics_Retail
+SUP000285,mobom,Electronics_Retail
+SUP000286,online99,Electronics_Retail
+SUP000287,qualityperfect,Electronics_Retail
+SUP000288,sagarcreations,Electronics_Retail
+SUP000289,santhoshi matha traders,Electronics_Retail
+SUP000290,saurabhenterprises777,Electronics_Retail
+SUP000291,starspace,Electronics_Retail
+SUP000292,yoursDAD,Electronics_Retail
+SUP000293,zybux,Electronics_Retail
