@@ -1,0 +1,258 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ProcureMind AI — Enterprise Procurement API",
+    "description": "REST API endpoints for integration with IdeaBoxAI and the AI Procurement Executive agent. Allows retrieving supplier metrics, spend trends, catalog reference data, logging conversations, and tracking decisions.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api",
+      "description": "Relative API path"
+    }
+  ],
+  "security": [
+    {
+      "IdeaBoxAIToken": []
+    }
+  ],
+  "paths": {
+    "/get-supplier/{id}": {
+      "get": {
+        "summary": "Get Supplier Details",
+        "description": "Fetch detailed information for a specific supplier by ID, including metadata and contact details.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique Supplier ID (e.g. SUP000001)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Supplier details retrieved successfully"
+          }
+        }
+      }
+    },
+    "/get-purchase-orders": {
+      "get": {
+        "summary": "Get Purchase Orders",
+        "description": "Retrieve list of all purchase orders, with optional filters for status and category.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by order status (Pending, Delivered, Cancelled)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of purchase orders"
+          }
+        }
+      }
+    },
+    "/get-spend-analysis": {
+      "get": {
+        "summary": "Get Spend Analysis",
+        "description": "Fetch aggregated spend analytics including categories, monthly trends, and supplier distribution.",
+        "responses": {
+          "200": {
+            "description": "Spend analysis summary"
+          }
+        }
+      }
+    },
+    "/get-vendor-performance": {
+      "get": {
+        "summary": "Get Vendor Performance",
+        "description": "Retrieve calculated supplier performance scores, including on-time delivery percentages and defect rates.",
+        "responses": {
+          "200": {
+            "description": "Ranked list of supplier performance metrics"
+          }
+        }
+      }
+    },
+    "/get-product-catalog": {
+      "get": {
+        "summary": "Get Product Catalog",
+        "description": "Retrieve filterable product reference catalog items.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product catalog items"
+          }
+        }
+      }
+    },
+    "/save-enterprise-memory": {
+      "post": {
+        "summary": "Save Enterprise Memory",
+        "description": "Save AI conversation logs, sessions, and memory variables for conversational persistency.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "description": "Tracks session ID"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": ["user", "assistant", "system", "tool"]
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "Chat log content"
+                  },
+                  "metadata": {
+                    "type": "object"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["session_id", "role", "content"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Memory context stored successfully"
+          }
+        }
+      }
+    },
+    "/get-enterprise-memory": {
+      "get": {
+        "summary": "Get Enterprise Memory",
+        "description": "Retrieve AI conversation memory context for a given session.",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Memory records for session"
+          }
+        }
+      }
+    },
+    "/save-procurement-decisions": {
+      "post": {
+        "summary": "Save Procurement Decision",
+        "description": "Log an executive recommendation/decision made by the AI, including confidence scores and reasoning.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "decision_type": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  },
+                  "ai_reasoning": {
+                    "type": "string"
+                  },
+                  "confidence_score": {
+                    "type": "number"
+                  },
+                  "supplier_id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["pending", "approved", "rejected"],
+                    "default": "pending"
+                  }
+                },
+                "required": ["decision_type", "outcome"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Decision logged successfully"
+          }
+        }
+      }
+    },
+    "/get-procurement-history": {
+      "get": {
+        "summary": "Get Procurement History",
+        "description": "Retrieve log history of AI-made decisions.",
+        "responses": {
+          "200": {
+            "description": "List of logged decisions"
+          }
+        }
+      }
+    },
+    "/dashboard/kpis": {
+      "get": {
+        "summary": "Get Platform KPIs",
+        "description": "Retrieve live overview numbers, active suppliers, total spend, transaction metrics, and delivery performance.",
+        "responses": {
+          "200": {
+            "description": "Key performance indicators"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "IdeaBoxAIToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-IdeaBoxAI-Token"
+      }
+    }
+  }
+}

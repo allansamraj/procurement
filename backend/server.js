@@ -142,6 +142,11 @@ app.get('/api', (req, res) => {
   });
 });
 
+// OpenAPI specification endpoint
+app.get('/api/openapi.json', (req, res) => {
+  res.sendFile(path.join(__dirname, 'openapi.json'));
+});
+
 // ── Mount routes ──────────────────────────────────────────────────────────────
 app.use('/api/suppliers',           suppliersRouter);
 app.use('/api/purchase-orders',     purchaseOrdersRouter);
